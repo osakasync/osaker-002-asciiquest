@@ -1,6 +1,6 @@
-import { COLS, ROWS } from '../config.js';
+import { COLS, ROWS, getStretch } from '../config.js';
+export { getStretch, toggleStretch, setStretch } from '../config.js';
 
-let stretch = true;
 let chPerEmCache = null;
 
 function measureChPerEm(el) {
@@ -17,17 +17,6 @@ function measureChPerEm(el) {
 	document.body.removeChild(probe);
 	chPerEmCache = w / 100;
 	return chPerEmCache;
-}
-
-export function setStretch(on) {
-	stretch = !!on;
-}
-export function toggleStretch() {
-	stretch = !stretch;
-	return stretch;
-}
-export function getStretch() {
-	return stretch;
 }
 
 export function resizeScreen() {
@@ -51,7 +40,7 @@ export function resizeScreen() {
 	screen.style.width = contentW + 'px';
 	screen.style.height = contentH + 'px';
 
-	if (stretch) {
+	if (getStretch()) {
 		const sx = viewW / contentW;
 		const sy = viewH / contentH;
 		screen.style.transform = `scale(${sx}, ${sy})`;

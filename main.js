@@ -1,4 +1,10 @@
-import { map } from './config.js';
+import {
+	map,
+	getNormalize,
+	toggleNormalize,
+	getFisheye,
+	toggleFisheye,
+} from './config.js';
 import { initInput, keys, debugHold } from './controls/input.js';
 import { initPlayer, updatePlayer, px, py, facing } from './player/player.js';
 import { render3D } from './engine/render3d.js';
@@ -43,6 +49,7 @@ requestAnimationFrame(loop);
 window.addEventListener('resize', resizeScreen);
 resizeScreen();
 
+// stretch button
 const stretchBtn = document.getElementById('stretchToggle');
 if (stretchBtn) {
 	const syncLabel = () => {
@@ -53,6 +60,36 @@ if (stretchBtn) {
 	stretchBtn.addEventListener('click', () => {
 		toggleStretch();
 		resizeScreen();
+		syncLabel();
+	});
+	syncLabel();
+}
+
+// normalize button
+const normalizeBtn = document.getElementById('normalizeToggle');
+if (normalizeBtn) {
+	const syncLabel = () => {
+		const on = getNormalize();
+		normalizeBtn.textContent = `Normalize: ${on ? 'On' : 'Off'}`;
+		normalizeBtn.setAttribute('aria-pressed', String(on));
+	};
+	normalizeBtn.addEventListener('click', () => {
+		toggleNormalize();
+		syncLabel();
+	});
+	syncLabel();
+}
+
+// fisheye button
+const fisheyeBtn = document.getElementById('fisheyeToggle');
+if (fisheyeBtn) {
+	const syncLabel = () => {
+		const on = getFisheye();
+		fisheyeBtn.textContent = `Fisheye Fix: ${on ? 'On' : 'Off'}`;
+		fisheyeBtn.setAttribute('aria-pressed', String(on));
+	};
+	fisheyeBtn.addEventListener('click', () => {
+		toggleFisheye();
 		syncLabel();
 	});
 	syncLabel();

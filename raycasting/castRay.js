@@ -4,13 +4,16 @@ import {
 	normalizeDir,
 	goAlongRay,
 } from './firstCross.js';
-import { EPS, MAX_STEPS, Side } from '../config.js';
+import { EPS, MAX_STEPS, Side, NORMALIZE_RAYS } from '../config.js';
 
 const frac = (v) => v - Math.floor(v);
 
 // cast a ray from (px,py) in direction (dx,dy) through the grid using DDA
 export function castRay(px, py, dx, dy, map) {
-	const { ux, uy, len } = normalizeDir(dx, dy);
+	const { ux, uy, len } = NORMALIZE_RAYS
+		? normalizeDir(dx, dy)
+		: { ux: dx, uy: dy, len: Math.hypot(dx, dy) };
+
 	if (len === 0) return null;
 
 	({ px, py } = goAlongRay(px, py, ux, uy, EPS));
@@ -66,6 +69,8 @@ export function castRay(px, py, dx, dy, map) {
 			const hitX = px + ux * d;
 			const hitY = py + uy * d;
 
+			// this would be needed for texturing
+			// for ASCIIquest it's useless for now, but it might change :P
 			let u = 0;
 			if (side === Side.VERTICAL) u = frac(hitY);
 			else if (side === Side.HORIZONTAL) u = frac(hitX);
@@ -77,5 +82,6 @@ export function castRay(px, py, dx, dy, map) {
 		}
 	}
 
+	// ray didn't hit anything
 	return null;
 }
